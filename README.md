@@ -1,15 +1,22 @@
 # SAM + CLIP Interactive Mask Selector
 
-A local interactive image-mask selection workflow that combines the
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)
+![CPU](https://img.shields.io/badge/Inference-CPU%20Supported-success)
+![GPU](https://img.shields.io/badge/CUDA-Optional-orange)
+
+A **CPU-friendly interactive mask-selection workflow** combining the
 [Segment Anything Model (SAM)](https://github.com/facebookresearch/segment-anything)
 with [OpenCLIP](https://github.com/mlfoundations/open_clip).
 
-The project first generates candidate masks with SAM, builds a CLIP feature
-index for those masks, and then provides an OpenCV-based Viewer for text-guided
-search and manual refinement.
+The complete pipeline can run locally on a standard Windows computer without
+a dedicated GPU. CUDA is optional and can be used to accelerate SAM mask
+generation and CLIP feature indexing.
 
-## Features
+## Key Features
 
+- **Runs fully on CPU — no dedicated GPU is required**
+- Optional CUDA acceleration
 - Automatic mask generation with SAM
 - Optional mask-tree post-processing and candidate refinement
 - Text-guided mask retrieval with OpenCLIP
@@ -17,14 +24,13 @@ search and manual refinement.
 - Multi-mask rectangular selection with `Right-drag`
 - ADD and SUB refinement modes
 - Final Hard Mask and feathered Soft Mask export
-- Local and offline inference after model checkpoints are prepared
-- CPU-friendly workflow with optional CUDA support
+- Local and offline inference after checkpoints are prepared
 
 ## Demo
 
 | Viewer overlay | Exported mask |
 |---|---|
-| ![Viewer overlay](assets/demo_viewer_overlay.png) | ![Final mask](assets/demo_final_mask.png) |
+| ![Viewer overlay](assets/overlay_red_apple_20260708_094356_maskid_12_alpha_100.png) | ![Final mask](assets/final_mask_red_apple_20260708_094359.png) |
 
 ## Workflow
 
@@ -67,6 +73,21 @@ sam-clip-mask-selector/
 ├─ requirements.txt
 └─ README.md
 ```
+
+## CPU-Friendly Design
+
+This project was developed and tested as a CPU-based workflow.
+
+A dedicated GPU is not required to complete the full pipeline. SAM mask
+generation, CLIP feature indexing, text search, manual refinement, and mask
+export can all run on CPU.
+
+CPU execution is slower than CUDA, especially during the initial SAM mask
+generation and CLIP index construction. However, these stages only need to be
+performed once for each image and mask set. After the index is built, text
+queries and interactive mask editing are much faster.
+
+CUDA remains optional for users who want faster inference.
 
 ## Requirements
 
