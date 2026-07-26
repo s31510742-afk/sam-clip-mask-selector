@@ -1,0 +1,21 @@
+name: sam-clip-selector
+
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26
+  - opencv
+  - pillow
+  - matplotlib
+  - tk
+  - pytorch=2.3.1
+  - torchvision=0.18.1
+  - cpuonly
+  - pip:
+      - open-clip-torch>=2.24,<3
+      - git+https://github.com/facebookresearch/segment-anything.git
