@@ -30,7 +30,7 @@ generation and CLIP feature indexing.
 
 | Viewer overlay | Exported mask |
 |---|---|
-| ![Viewer overlay](assets/overlay_red_apple_20260708_094356_maskid_12_alpha_100.png) | ![Final mask](assets/final_mask_red_apple_20260708_094359.png) |
+| ![Viewer overlay](assets/demo_viewer_overlay.png) | ![Final mask](assets/demo_final_mask.png) |
 
 ## Workflow
 
